@@ -1,0 +1,93 @@
+<div class="container">
+  <h1 class="main-title">Controle Financeiro</h1>
+
+  <div class="filtros-topo">
+    <select [(ngModel)]="filtroMes" (change)="aplicarFiltros()">
+      <option value="01">Janeiro</option>
+      <option value="02">Fevereiro</option>
+      <option value="03">Março</option>
+      <option value="04">Abril</option>
+      <option value="05">Maio</option>
+      <option value="06">Junho</option>
+    </select>
+    
+    <select [(ngModel)]="filtroCategoria" (change)="aplicarFiltros()">
+      <option value="">Todas Categorias</option>
+      <option value="Combustível">Combustível</option>
+      <option value="Manutenção">Manutenção</option>
+      <option value="Alimentação">Alimentação</option>
+    </select>
+
+    <select [(ngModel)]="perfil" (change)="aplicarFiltros()">
+      <option value="Conservador">Perfil Conservador (50%)</option>
+      <option value="Moderado">Perfil Moderado (70%)</option>
+    </select>
+  </div>
+
+  <div class="resumo-grid">
+    <div class="card-mini">
+      <span>Entradas</span>
+      <strong class="verde">{{ entradas | currency:'BRL' }}</strong>
+    </div>
+    <div class="card-mini">
+      <span>Saídas</span>
+      <strong class="vermelho">{{ saidas | currency:'BRL' }}</strong>
+    </div>
+    <div class="card-mini">
+      <span>Saldo Atual</span>
+      <strong [class.vermelho]="saldo < 0">{{ saldo | currency:'BRL' }}</strong>
+    </div>
+  </div>
+
+  <div class="status-box" [ngClass]="projecao.status">
+    <h2>Status da Meta: {{ projecao.status }}</h2>
+    <div class="status-detalhes">
+      <p>Limite Estimado de Gastos: <strong>{{ projecao.tetoGastos | currency:'BRL' }}</strong></p>
+      <p>Saldo Restante para a Meta: <strong>{{ projecao.saldoMeta | currency:'BRL' }}</strong></p>
+    </div>
+  </div>
+
+  <div class="form-box">
+    <h3>Novo Lançamento</h3>
+    <div class="form-row">
+      <input [(ngModel)]="descricao" placeholder="Descrição">
+      <select [(ngModel)]="tipo">
+        <option value="Entrada">Entrada</option>
+        <option value="Saída">Saída</option>
+      </select>
+      <input [(ngModel)]="categoria" placeholder="Categoria (ex: Uber)">
+      <input type="date" [(ngModel)]="data">
+      <input type="number" [(ngModel)]="valor" placeholder="Valor R$">
+      <button (click)="adicionar()">Salvar</button>
+    </div>
+  </div>
+
+  <div class="table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Descrição</th>
+          <th>Categoria</th>
+          <th>Valor</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (reg of registrosFiltrados; track reg.id) {
+          <tr>
+            <td>{{ reg.data | date:'dd/MM' }}</td>
+            <td>{{ reg.descricao }}</td>
+            <td><span class="badge">{{ reg.categoria }}</span></td>
+            <td [class.verde]="reg.tipo === 'Entrada'" [class.vermelho]="reg.tipo === 'Saída'">
+              {{ reg.valor | currency:'BRL' }}
+            </td>
+            <td><button class="btn-excluir" (click)="remover(reg.id)">Excluir</button></td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" style="text-align: center; padding: 20px;">Nenhum lançamento encontrado.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

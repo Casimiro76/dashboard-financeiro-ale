@@ -1,1 +1,36 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+  --primary: #2d3436;
+  --secondary: #636e72;
+  --success: #00b894;
+  --danger: #d63031;
+  --warning: #fbc531;
+  --bg-body: #f5f6fa;
+  --card-bg: #ffffff;
+  --text: #2d3436;
+  --border-radius: 12px;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text);
+  margin: 0;
+  padding: 20px;
+}
+
+@media (max-width: 768px) {
+  .summary-grid {
+    grid-template-columns: 1fr; /* Um card por linha no celular */
+  }
+  
+  .form-container {
+    flex-direction: column; /* Inputs um abaixo do outro */
+  }
+  
+  /* Esconde colunas menos importantes da tabela no mobile */
+  th:nth-child(3), td:nth-child(3) {
+    display: none;
+  }
+}

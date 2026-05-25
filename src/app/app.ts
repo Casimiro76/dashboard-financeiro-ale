@@ -1,11 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { ControleFinanceiroComponent } from './pages/controle-financeiro/controle-financeiro.component';
 
 @Component({
   selector: 'app-root',
-  imports: [],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [ControleFinanceiroComponent],
+  // O template chama o seletor que definiremos no componente pai
+  template: `<app-controle-financeiro></app-controle-financeiro>`
 })
-export class App {
-  protected readonly title = signal('dashboard-financeiro');
-}
+export class AppComponent {}
